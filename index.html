@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Clock</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      background: transparent;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .clock-container {
+      background: rgba(17, 17, 17, 0.95);
+      border-radius: 12px;
+      padding: 15px 20px;
+    }
+
+    .time-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .time-value {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      min-width: 38px;
+      text-align: center;
+    }
+
+    .separator {
+      font-size: 24px;
+      color: #475569;
+      animation: blink 1s infinite;
+      margin: 0 1px;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .date-display {
+      text-align: center;
+      color: #64748b;
+      font-size: 10px;
+      margin-top: 5px;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock-container">
+    <div class="time-display">
+      <span class="time-value" id="hours">--</span>
+      <span class="separator">:</span>
+      <span class="time-value" id="minutes">--</span>
+      <span class="separator">:</span>
+      <span class="time-value" id="seconds">--</span>
+    </div>
+    <div class="date-display" id="date">---</div>
+  </div>
+
+  <script>
+    // Time formatters for Kolkata timezone
+    const timeFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false
+    });
+
+    const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      weekday: 'short',
+      month: 'short',
+      day: '2-digit'
+    });
+
+    function updateClock() {
+      const now = new Date();
+
+      // Get time parts in Kolkata timezone
+      const timeParts = timeFormatter.formatToParts(now);
+      const hours = timeParts.find(p => p.type === 'hour').value;
+      const minutes = timeParts.find(p => p.type === 'minute').value;
+      const seconds = timeParts.find(p => p.type === 'second').value;
+
+      document.getElementById('hours').textContent = hours;
+      document.getElementById('minutes').textContent = minutes;
+      document.getElementById('seconds').textContent = seconds;
+
+      // Date
+      document.getElementById('date').textContent = dateFormatter.format(now);
+    }
+
+    // Start immediately and tick every second
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
